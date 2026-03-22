@@ -1,29 +1,65 @@
+/**
+ * ============================================================
+ * Thrithi 2026 — Main Application Script
+ * ============================================================
+ *
+ * This file powers all client-side functionality for the
+ * Thrithi 2026 event website, including:
+ *
+ *   1. Typewriter text animation on the home page
+ *   2. Event data definitions for all five schools
+ *   3. Poster modal with Instagram-story-style carousels
+ *   4. Scroll-based section tracking (IntersectionObserver)
+ *   5. Centralized event registration system with
+ *      file uploads, validation, and success popup
+ *   6. Utility helpers (alerts, file validation)
+ *
+ * Dependencies: jQuery 3.x, Bootstrap 4.x
+ * ============================================================
+ */
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ---- Typing Effect ----
+    // ================================================================
+    // 1. TYPEWRITER EFFECT
+    //    Cycles through phrases with a typing / deleting animation
+    //    on the home page hero section.
+    // ================================================================
+
     const typewriterElement = document.getElementById("typewriter");
+
     if (typewriterElement) {
         const phrases = ["Registrations Open Now!"];
         let phraseIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
 
+        /**
+         * Recursively types and deletes characters to create
+         * a looping typewriter animation.
+         */
         function typeEffect() {
             const currentPhrase = phrases[phraseIndex];
 
+            // Advance or retreat one character
             if (isDeleting) {
                 charIndex--;
             } else {
                 charIndex++;
             }
+
+            // Display the visible portion plus a blinking cursor
             typewriterElement.textContent = currentPhrase.substring(0, charIndex) + "_";
 
+            // Determine the delay before the next frame
             let typeSpeed = isDeleting ? 50 : 100;
 
             if (!isDeleting && charIndex === currentPhrase.length) {
+                // Pause at the end of the phrase before deleting
                 typeSpeed = 2000;
                 isDeleting = true;
             } else if (isDeleting && charIndex === 0) {
+                // Move to the next phrase after fully deleting
                 isDeleting = false;
                 phraseIndex = (phraseIndex + 1) % phrases.length;
                 typeSpeed = 500;
@@ -32,18 +68,23 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(typeEffect, typeSpeed);
         }
 
+        // Begin the typewriter after a 1-second intro delay
         setTimeout(typeEffect, 1000);
     }
 
-    // ---- Event Poster Modal Logic ----
-    const posterModalMap = {
-        "law": "Images/Event Temp Images Used css/Law Final template.webp",
-        "tech": "Images/Event Temp Images Used css/FST Final template.webp",
-        "ibs": "Images/Event Temp Images Used css/IBS events template 1.webp",
-        "socialScience": "Images/Event Temp Images Used css/SOSs Final template.webp",
-        "architecture": "Images/Event Temp Images Used css/Arch Final template.webp"
-    };
+    // ================================================================
+    // 2. EVENT DATA DEFINITIONS
+    //    Each school has two parallel data structures:
+    //      - *EventsData  → rich info for the poster modal carousel
+    //      - events.*     → name + price for the registration system
+    //    They are kept separate because the carousel needs extra
+    //    fields (fee string, prize, type, description) while the
+    //    registration system only needs name + numeric price.
+    // ================================================================
 
+    // -- Poster carousel data (rich details per event) ---------------
+
+    /** ICFAI Law School events — carousel details */
     const lawEventsData = [
         { title: "Ideation", fee: "₹499", prize: "₹18,000", type: "Idea Presentation", desc: "Present innovative ideas to solve real-world problems." },
         { title: "Murder Mystery", fee: "₹399", prize: "₹15,000", type: "Interactive Game", desc: "Solve clues and uncover the mystery through teamwork." },
@@ -73,12 +114,13 @@ document.addEventListener("DOMContentLoaded", () => {
         { title: "Chamber of Seven Sins", fee: "₹299", prize: "₹12,000", type: "Themed Event", desc: "Experience a game based on the seven deadly sins theme." }
     ];
 
+    /** IcfaiTech (Faculty of Science & Technology) events — carousel details */
     const techEventsData = [
         { title: "Space Quiz", fee: "₹499", prize: "₹15000", type: "Quiz / Space", desc: "A team quiz testing knowledge about space, rockets, and astronomy." },
         { title: "Videography Competition", fee: "₹499", prize: "₹15000", type: "Videography / Online", desc: "Create and submit a short video, with winners decided based on online likes." },
         { title: "Fit Fusion", fee: "₹299", prize: "₹12000", type: "Fun / Games", desc: "Participate in engaging table games that test coordination and fun skills." },
         { title: "Art Expo Competition", fee: "₹299", prize: "₹9000", type: "Art", desc: "Showcase your artwork creatively and compete to win prizes." },
-        { title: "Aawaz", fee: "₹299–₹499", prize: "51000", type: "Music Competition", desc: "An open stage for show casing your musical talent.<br>*Perform solo <br>*Perform Duet <br>*Perform instrumental <br>*Perform with a group "  },
+        { title: "Aawaz", fee: "₹299–₹499", prize: "51000", type: "Music Competition", desc: "An open stage for show casing your musical talent.<br>*Perform solo <br>*Perform Duet <br>*Perform instrumental <br>*Perform with a group " },
         { title: "Ritu", fee: "₹499", prize: "₹15000", type: "Music Quiz", desc: "Test your knowledge of music theory and musical concepts through a quiz." },
         { title: "Short Film Competition", fee: "₹499", prize: "₹15000", type: "Filmmaking", desc: "Create and present a short film showcasing your storytelling skills." },
         { title: "Reels Making Competition", fee: "₹399", prize: "₹12000", type: "Video Creation", desc: "Make engaging reels under 2 minutes with creative content." },
@@ -95,9 +137,10 @@ document.addEventListener("DOMContentLoaded", () => {
         { title: "Escape Room", fee: "₹299", prize: "₹9000", type: "Adventure / Puzzle", desc: "Solve clues and escape a horror-themed room within a time limit." }
     ];
 
+    /** ICFAI Business School events — carousel details */
     const ibsEventsData = [
         { title: "Genesis", fee: "₹499", prize: "₹18,000", type: "Entrepreneurial", desc: "A competition to showcase innovative business ideas and problem-solving skills." },
-        { title: "Data Decode – “From Chaos to Clarity”", fee: "₹499", prize: "₹18,000", type: "Analytics Competition", desc: "Transform raw data into meaningful insights through analysis and decision-making." },
+        { title: "Data Decode – \u201CFrom Chaos to Clarity\u201D", fee: "₹499", prize: "₹18,000", type: "Analytics Competition", desc: "Transform raw data into meaningful insights through analysis and decision-making." },
         { title: "Marketkshetra", fee: "₹499", prize: "₹18,000", type: "Marketing Simulation", desc: "Design creative marketing campaigns for brands using strategy and innovation." },
         { title: "Idealogue", fee: "₹499", prize: "₹18,000", type: "Debate", desc: "A debate event testing communication through structured and impromptu rounds." },
         { title: "Bids & Bails", fee: "₹499", prize: "₹18,000", type: "Auction Simulation", desc: "Build a team through strategic bidding in an IPL-style auction game." },
@@ -106,12 +149,14 @@ document.addEventListener("DOMContentLoaded", () => {
         { title: "FrameVerse (Short Video Competition)", fee: "₹499", prize: "₹18,000", type: "Short Film / Video", desc: "Produce a short cinematic video within a limited timeframe." }
     ];
 
+    /** ICFAI Architecture events — carousel details */
     const architectureEventsData = [
         { title: "Crystal Canvas Art", fee: "₹99", prize: "Exciting Prizes", type: "Art / Craft", desc: "Create beautiful glass paintings using colors, light, and creative designs." },
         { title: "Rang De Matka", fee: "₹199", prize: "Exciting Prizes", type: "Art / Craft", desc: "Paint and decorate pots with vibrant colors and creative patterns." },
         { title: "Digital Doodles", fee: "₹199", prize: "Exciting Prizes", type: "Digital Art", desc: "Get a fun and personalized digital caricature highlighting your unique features." }
     ];
 
+    /** Faculty of Social Science events — carousel details */
     const socialScienceEventsData = [
         { title: "Vox Populi: Mock Parliament", fee: "₹499", prize: "₹18,000", type: "Debate / Simulation", desc: "Experience a real parliamentary setup by debating policies and presenting arguments like MPs." },
         { title: "Finnovate", fee: "₹399", prize: "₹15,000", type: "Finance / Innovation", desc: "Pitch creative financial ideas to solve real-world problems with strategy and impact." },
@@ -119,12 +164,43 @@ document.addEventListener("DOMContentLoaded", () => {
         { title: "Canvas Carnival 2.0", fee: "₹399", prize: "₹12,000", type: "Art Competition", desc: "Create a painting on the spot based on a surprise theme and present your idea." }
     ];
 
+    // ================================================================
+    // 3. POSTER MODAL & CAROUSEL LOGIC
+    //    When a user clicks an "Events" button on a school section,
+    //    a modal opens showing the school's event poster image with
+    //    an Instagram-story-style text carousel overlaid on top.
+    // ================================================================
+
+    /** Maps each school key to its poster background image path */
+    const posterModalMap = {
+        "law": "Images/Event Temp Images Used css/Law Final template.webp",
+        "tech": "Images/Event Temp Images Used css/FST Final template.webp",
+        "ibs": "Images/Event Temp Images Used css/IBS events template 1.webp",
+        "socialScience": "Images/Event Temp Images Used css/SOSs Final template.webp",
+        "architecture": "Images/Event Temp Images Used css/Arch Final template.webp"
+    };
+
+    /**
+     * Generates a Bootstrap carousel with Instagram-story-style progress
+     * bars overlaid on top of the poster image.
+     *
+     * @param {string}  carouselId     - Unique DOM id for this carousel
+     * @param {Array}   eventsList     - Array of event objects with title, fee, prize, type, desc
+     * @param {boolean} isLight        - If true, uses white-on-dark styling
+     * @param {string|null} customColor - Override text color (e.g. 'black')
+     * @param {Object}  styleOverrides - Optional padding / font-size overrides
+     * @returns {string} HTML string for the carousel
+     */
     const generateCarouselHtml = (carouselId, eventsList, isLight = false, customColor = null, styleOverrides = {}) => {
         const textColor = customColor || (isLight ? '#FFFFFF' : '#F5F5DC');
         const bodyFont = isLight ? 'inherit' : "'DM Serif Display', serif";
-        const bgStyle = '';
-        const controlFilter = customColor === '#000000' || customColor === 'black' ? 'filter: drop-shadow(2px 2px 4px rgba(255,255,255,0.8));' : 'filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.8));';
 
+        // Determine the drop-shadow filter for prev/next arrows based on text color
+        const controlFilter = (customColor === '#000000' || customColor === 'black')
+            ? 'filter: drop-shadow(2px 2px 4px rgba(255,255,255,0.8));'
+            : 'filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.8));';
+
+        // ---- Story-style progress bar ----
         const progressHtml = `
             <div class="story-progress-container d-flex position-absolute w-100" style="top: 13%; left: 0; padding: 0 20%; z-index: 1050; gap: 4px;">
                 ${eventsList.map((_, index) => `
@@ -135,11 +211,13 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
+        // ---- Configurable slide layout ----
         const slidePadding = styleOverrides.padding || '8% 15%';
         const titleFontSize = styleOverrides.titleFontSize || 'clamp(1.8rem, 3.5vw, 3rem)';
         const bodyFontSize = styleOverrides.bodyFontSize || 'clamp(0.85rem, 1.4vw, 1.1rem)';
         const titleWordBreak = styleOverrides.wordBreak ? 'word-break: break-word; overflow-wrap: break-word;' : '';
 
+        // ---- Individual slides ----
         const slidesHtml = eventsList.map((e, index) => `
             <div class="carousel-item ${index === 0 ? 'active' : ''} w-100 h-100" data-interval="4000">
                 <div class="d-flex flex-column justify-content-center h-100" style="padding: ${slidePadding}; text-align: left; overflow-y: auto; overflow-x: hidden;">
@@ -154,8 +232,9 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `).join('');
 
+        // ---- Assemble full carousel ----
         return `
-            <div id="${carouselId}" class="carousel slide w-100 h-100" data-ride="carousel" style="${bgStyle} ${!isLight ? "font-family: 'DM Serif Display', serif;" : ""} color: ${textColor};">
+            <div id="${carouselId}" class="carousel slide w-100 h-100" data-ride="carousel" style="${!isLight ? "font-family: 'DM Serif Display', serif;" : ""} color: ${textColor};">
                 ${progressHtml}
                 <div class="carousel-inner w-100 h-100">
                     ${slidesHtml}
@@ -173,6 +252,10 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     };
 
+    /**
+     * Pre-generated carousel HTML for each school, keyed by school identifier.
+     * Built once at page load to avoid regenerating on every modal open.
+     */
     const schoolEventDetailsMap = {
         "law": generateCarouselHtml('lawEventCarousel', lawEventsData, false),
         "tech": generateCarouselHtml('techEventCarousel', techEventsData, false, 'black'),
@@ -189,29 +272,46 @@ document.addEventListener("DOMContentLoaded", () => {
         "architecture": generateCarouselHtml('archEventCarousel', architectureEventsData, false, 'black')
     };
 
+    // -- Modal lifecycle handlers -----------------------------------
+
+    /**
+     * When the poster modal is about to show:
+     *  1. Load the correct poster image
+     *  2. Inject the carousel HTML into the overlay
+     *  3. Initialize the Bootstrap carousel with story progress
+     */
     $('#posterModal').on('show.bs.modal', function (event) {
         var button = $(event.relatedTarget);
         var school = button.data('school');
         var modal = $(this);
         var overlay = modal.find('#modalTextOverlay');
 
+        // Set the poster background image
         if (posterModalMap[school]) {
             modal.find('#modalSchoolPoster').attr('src', posterModalMap[school]);
         }
+
+        // Inject the carousel overlay and wire up story progress
         if (schoolEventDetailsMap[school]) {
             overlay.html(schoolEventDetailsMap[school]);
 
             var carousel = overlay.find('.carousel');
             if (carousel.length > 0) {
-                // Initialize explicitly
+                // Initialize the Bootstrap carousel
                 carousel.carousel({
                     interval: 4000,
-                    pause: false // We handle pause manually
+                    pause: false // Manual pause handling below
                 });
 
-                // Start CSS timer
+                // Set CSS custom property for story-fill animation duration
                 carousel[0].style.setProperty('--story-duration', '4000ms');
 
+                /**
+                 * Syncs the story progress bar segments with the active slide.
+                 * Marks segments before the active as "completed" and the
+                 * active segment triggers its fill animation via CSS.
+                 * @param {number} activeIndex - Zero-based index of the active slide
+                 */
                 var updateStoryProgress = function (activeIndex) {
                     var segments = carousel.find('.story-progress-segment');
                     segments.each(function (i) {
@@ -220,21 +320,23 @@ document.addEventListener("DOMContentLoaded", () => {
                         if (i < activeIndex) {
                             segment.addClass('completed');
                         } else if (i === activeIndex) {
-                            segment[0].offsetWidth; // force reflow
+                            segment[0].offsetWidth; // Force reflow to restart CSS animation
                             segment.addClass('active');
                         }
                     });
                 };
 
-                updateStoryProgress(0); // init
+                updateStoryProgress(0); // Initialize first segment
 
+                // Update progress on every slide transition
                 carousel.on('slide.bs.carousel', function (e) {
                     updateStoryProgress(e.to);
                 });
 
-                // Prevent instant hover-pausing by tracking a flag
+                // Prevent instant hover-pausing until modal is fully shown
                 carousel.attr('data-can-pause', 'false');
 
+                // Pause carousel and animation on hover / touch
                 carousel.on('mouseenter touchstart', function () {
                     if (carousel.attr('data-can-pause') === 'true') {
                         carousel.find('.story-progress-segment.active').addClass('paused');
@@ -242,6 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
 
+                // Resume carousel and animation when hover / touch ends
                 carousel.on('mouseleave touchend', function () {
                     carousel.find('.story-progress-segment.active').removeClass('paused');
                     carousel.carousel('cycle');
@@ -252,24 +355,24 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Cleanly manage modal lifecycle to guarantee auto-sliding initializes fully
+    /** After modal is fully visible, enable pause-on-hover and start cycling */
     $('#posterModal').on('shown.bs.modal', function () {
         var carousel = $(this).find('.carousel');
         if (carousel.length > 0) {
             carousel.attr('data-can-pause', 'true');
-            // Force cycle when modal is completely visible
             carousel.carousel('cycle');
             carousel.find('.story-progress-segment.active').removeClass('paused');
         }
     });
 
-    // Release focus before aria-hidden is applied to prevent accessibility warning
+    /** Release focus before aria-hidden is applied — prevents accessibility warning */
     $('#posterModal').on('hide.bs.modal', function () {
         if (document.activeElement && this.contains(document.activeElement)) {
             document.activeElement.blur();
         }
     });
 
+    /** Pause the carousel and reset pause flag when modal is fully hidden */
     $('#posterModal').on('hidden.bs.modal', function () {
         var carousel = $(this).find('.carousel');
         if (carousel.length > 0) {
@@ -278,7 +381,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ---- Active Nav Dot on Scroll ----
+    // ================================================================
+    // 4. SCROLL-BASED SECTION TRACKING
+    //    Uses IntersectionObserver to detect which section is in view
+    //    and toggles the `active-section` class. This controls:
+    //      - The fixed background image transitions (CSS ::before)
+    //      - The active dot indicator in the side navigation
+    // ================================================================
+
     const sections = document.querySelectorAll('section[id], div[id="home"]');
     const navLinks = document.querySelectorAll(".side-nav a");
 
@@ -286,23 +396,36 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 const id = entry.target.getAttribute("id");
-                // Toggle active-section class for hardware-accelerated background performance
+
+                // Toggle active-section class for background transitions
                 sections.forEach(s => s.classList.remove("active-section"));
                 entry.target.classList.add("active-section");
 
+                // Highlight the corresponding dot in the side navigation
                 navLinks.forEach((link) => {
                     link.classList.toggle("active", link.getAttribute("href") === "#" + id);
                 });
             }
         });
     }, {
+        // Only trigger when the section occupies the middle 20% of the viewport
         rootMargin: "-40% 0px -40% 0px",
         threshold: 0
     });
 
     sections.forEach((section) => navObserver.observe(section));
 
-    // ---- Event Data ----
+    // ================================================================
+    // 5. CENTRALIZED REGISTRATION SYSTEM
+    //    Standalone page (registration.html) with deep-linking support.
+    //    Two-step flow:
+    //      Step 1 — Select school & events (with persistent selections)
+    //      Step 2 — Fill registration form, upload documents, submit
+    //    Supports mandatory PDF/image uploads (Aadhaar & College ID).
+    // ================================================================
+
+    // -- Registration event data (name + numeric price only) ---------
+
     const events = {
         tech: [
             { name: "Space Quiz", price: 499 }, { name: "Videography Competition", price: 499 },
@@ -319,7 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Escape Room", price: 299 }
         ],
         ibs: [
-            { name: "Genesis", price: 499 }, { name: "Data Decode – “From Chaos to Clarity”", price: 499 }, { name: "Marketkshetra", price: 499 },
+            { name: "Genesis", price: 499 }, { name: "Data Decode – \u201CFrom Chaos to Clarity\u201D", price: 499 }, { name: "Marketkshetra", price: 499 },
             { name: "Idealogue", price: 499 }, { name: "Bids & Bails", price: 499 }, { name: "Time Trap", price: 499 },
             { name: "Frame the Find", price: 499 }, { name: "FrameVerse (Short Video Competition)", price: 499 }
         ],
@@ -351,32 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ]
     };
 
-    const alertContainer = document.getElementById("alertContainer");
-
-    // ---- Alert Helper ----
-    function showAlert(message, type) {
-        if (!alertContainer) return;
-
-        const alertDiv = document.createElement("div");
-        alertDiv.className = `alert alert-${type} alert-dismissible fade show custom-alert`;
-        alertDiv.innerHTML = `
-            ${message}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>`;
-
-        alertContainer.appendChild(alertDiv);
-
-        setTimeout(() => {
-            $(alertDiv).alert("close");
-        }, 5000);
-    }
-
-    // ================================================================
-    // CENTRALIZED REGISTRATION SYSTEM — STANDALONE & DEEP LINKING
-    // Supports mandatory PDF uploads (Aadhaar & College ID)
-    // ================================================================
-
+    /** Human-readable labels for each school key */
     const schoolLabels = {
         tech: "IcfaiTech (FST)",
         ibs: "IBS",
@@ -385,6 +483,11 @@ document.addEventListener("DOMContentLoaded", () => {
         architecture: "ICFAI Architecture"
     };
 
+    /**
+     * Flattened list of ALL events across all schools.
+     * Each entry includes name, price, school key, and school label.
+     * Used to populate the event selection list in the registration form.
+     */
     const ALL_EVENTS = [];
     Object.keys(events).forEach((schoolKey) => {
         events[schoolKey].forEach((event) => {
@@ -397,7 +500,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // ---- DOM References ----
+    // -- DOM References for the registration form --------------------
     const centralStep1Events = document.getElementById("centralStep1-events");
     const centralStep2Registration = document.getElementById("centralStep2-registration");
     const centralSchoolFilter = document.getElementById("centralSchoolFilter");
@@ -409,26 +512,40 @@ document.addEventListener("DOMContentLoaded", () => {
     const centralBtnBack = document.getElementById("centralBtnBackToEvents");
     const centralForm = document.getElementById("centralRegistrationForm");
 
-    // Persistent state for selected events
+    /**
+     * Persistent state for selected events across school filter changes.
+     * Key: "schoolKey|eventName", Value: { name, price, schoolLabel, schoolKey }
+     */
     const selectedEventsMap = new Map();
 
-    // ---- Render Logic ----
+    // -- Render & Update Functions ----------------------------------
+
+    /**
+     * Renders event checkboxes in the Step 1 panel.
+     * Groups events by school when showing "All Schools".
+     * Preserves previously checked selections via `selectedEventsMap`.
+     *
+     * @param {string} filterSchool - School key to filter by, or "all"
+     */
     function renderCentralEvents(filterSchool) {
         if (!centralDynamicCheckboxes) return;
         centralDynamicCheckboxes.innerHTML = "";
-        // Don't reset total amount here anymore, as it's now persistent
 
+        // Filter based on the selected school
         const filtered = (filterSchool === "all" || !filterSchool)
             ? ALL_EVENTS
             : ALL_EVENTS.filter((e) => e.school === filterSchool);
 
+        // Group filtered events by school for display
         const grouped = {};
         filtered.forEach((event) => {
             if (!grouped[event.school]) grouped[event.school] = [];
             grouped[event.school].push(event);
         });
 
+        // Build checkbox UI for each group
         Object.keys(grouped).forEach((schoolKey) => {
+            // Show school header only when viewing "All Schools"
             if (filterSchool === "all" || !filterSchool) {
                 const header = document.createElement("div");
                 header.className = "central-school-group-header";
@@ -457,6 +574,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /**
+     * Recalculates the total registration amount from all selected events
+     * and updates the Step 1 total display.
+     * @returns {number} The total amount in rupees
+     */
     function updateCentralStep1Total() {
         let total = 0;
         selectedEventsMap.forEach((event) => {
@@ -466,6 +588,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return total;
     }
 
+    /**
+     * Returns an array of selected event objects formatted for submission.
+     * @returns {Array<{eventName: string, school: string, amount: number}>}
+     */
     function getCentralSelectedEvents() {
         return Array.from(selectedEventsMap.values()).map((event) => ({
             eventName: event.name,
@@ -474,14 +600,31 @@ document.addEventListener("DOMContentLoaded", () => {
         }));
     }
 
+    /**
+     * Initializes the centralized registration form.
+     * Reads the `?school=` URL parameter for deep linking and
+     * pre-selects the corresponding school filter.
+     */
     function initCentralRegistration() {
         if (!centralStep1Events) return;
+
         centralStep1Events.style.display = "block";
         centralStep2Registration.style.display = "none";
+
+        // Deep-link support: ?school=law, ?school=tech, etc.
         const urlParams = new URLSearchParams(window.location.search);
         let schoolParam = urlParams.get("school");
-        const schoolMap = { science: "tech", fst: "tech", business: "ibs", management: "ibs", social: "socialScience", ss: "socialScience", arch: "architecture" };
+
+        // Normalize common aliases to canonical keys
+        const schoolMap = {
+            science: "tech", fst: "tech",
+            business: "ibs", management: "ibs",
+            social: "socialScience", ss: "socialScience",
+            arch: "architecture"
+        };
         if (schoolMap[schoolParam]) schoolParam = schoolMap[schoolParam];
+
+        // Apply the filter
         if (schoolParam && schoolLabels[schoolParam]) {
             if (centralSchoolFilter) centralSchoolFilter.value = schoolParam;
             renderCentralEvents(schoolParam);
@@ -491,9 +634,51 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // ---- File Helpers ----
+    // ================================================================
+    // 6. UTILITY HELPERS
+    //    Shared functions for alerts, file validation, and the
+    //    premium success popup overlay.
+    // ================================================================
+
+    const alertContainer = document.getElementById("alertContainer");
+
+    /**
+     * Displays a Bootstrap-styled alert notification at the top of the page.
+     * Auto-dismisses after 5 seconds.
+     *
+     * @param {string} message - The alert text (HTML allowed)
+     * @param {string} type    - Bootstrap alert type: "danger", "success", "warning", etc.
+     */
+    function showAlert(message, type) {
+        if (!alertContainer) return;
+
+        const alertDiv = document.createElement("div");
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show custom-alert`;
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>`;
+
+        alertContainer.appendChild(alertDiv);
+
+        // Auto-dismiss after 5 seconds
+        setTimeout(() => {
+            $(alertDiv).alert("close");
+        }, 5000);
+    }
+
+    /** Maximum allowed file upload size: 2 MB */
     const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
+    /**
+     * Validates a file input element against the 2 MB size limit.
+     * Updates the adjacent status element with a success icon or clears it.
+     *
+     * @param {HTMLInputElement} fileInput - The file input element
+     * @param {HTMLElement|null} statusEl  - Element to show file status text
+     * @returns {File|false} The File object if valid, or false
+     */
     function validateFile(fileInput, statusEl) {
         if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
             if (statusEl) statusEl.innerHTML = "";
@@ -510,7 +695,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return file;
     }
 
-    // ---- Premium Success Popup ----
+    /**
+     * Shows a premium full-screen success overlay with animated checkmark,
+     * amount display, and a "Back to Home" button.
+     *
+     * @param {number} amount      - Total payment amount in rupees
+     * @param {string} redirectUrl - URL to navigate to when the user closes the popup
+     */
     function showSuccessPopup(amount, redirectUrl) {
         const overlay = document.createElement("div");
         overlay.className = "registration-success-overlay";
@@ -530,6 +721,8 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>`;
 
         document.body.appendChild(overlay);
+
+        // Trigger the entrance animation after a paint frame
         setTimeout(() => overlay.classList.add("active"), 10);
 
         overlay.querySelector(".close-success-btn").onclick = () => {
@@ -541,15 +734,21 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    // ---- Event Listeners ----
+    // ================================================================
+    // EVENT LISTENERS — Registration System
+    // ================================================================
+
+    // Initialize the registration form (reads URL params for deep linking)
     initCentralRegistration();
 
+    // Re-render events when the school filter dropdown changes
     if (centralSchoolFilter) {
         centralSchoolFilter.addEventListener("change", function () {
             renderCentralEvents(this.value);
         });
     }
 
+    // Track checkbox changes to update the persistent selectedEventsMap
     if (centralDynamicCheckboxes) {
         centralDynamicCheckboxes.addEventListener("change", (e) => {
             if (e.target.classList.contains("central-event-checkbox")) {
@@ -573,12 +772,14 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Validate file uploads on change (Aadhaar & College ID)
     ["centralAadhaarCard", "centralCollegeIdCard"].forEach((id) => {
         const input = document.getElementById(id);
         const st = document.getElementById(id + "Status");
         if (input) input.addEventListener("change", () => validateFile(input, st));
     });
 
+    // Step 1 → Step 2: Proceed to registration form
     if (centralBtnProceed) {
         centralBtnProceed.addEventListener("click", () => {
             if (selectedEventsMap.size === 0) {
@@ -593,6 +794,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Step 2 → Step 1: Go back to event selection
     if (centralBtnBack) {
         centralBtnBack.addEventListener("click", () => {
             centralStep2Registration.style.display = "none";
@@ -601,19 +803,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Form submission handler
     if (centralForm) {
         centralForm.addEventListener("submit", async function (e) {
             e.preventDefault();
+
             const selectedEvents = getCentralSelectedEvents();
             if (selectedEvents.length === 0) {
                 showAlert("Please select at least one event.", "danger");
                 return;
             }
+
+            // Validate Indian mobile number (10 digits starting with 6-9)
             const mobileNumber = document.getElementById("centralPhone").value.trim();
             if (!/^[6-9]\d{9}$/.test(mobileNumber)) {
                 showAlert("Please enter a valid 10-digit Indian mobile number.", "danger");
                 return;
             }
+
+            // Validate mandatory document uploads
             const aadhaarFile = validateFile(document.getElementById("centralAadhaarCard"), null);
             const collegeIdFile = validateFile(document.getElementById("centralCollegeIdCard"), null);
             if (!aadhaarFile || !collegeIdFile) {
@@ -631,14 +839,13 @@ document.addEventListener("DOMContentLoaded", () => {
             } catch (err) {
                 console.error("Registration flow failed:", err);
                 showAlert("Submission failed. Please try again.", "danger");
+            } finally {
+                // BUG FIX: Always re-enable the submit button so the user
+                // is not stuck if they close the success popup without navigating.
                 btn.disabled = false;
-                btn.innerHTML = "Submit & Pay";
+                btn.innerHTML = "Submit &amp; Pay";
             }
         });
     }
-
-    // ================================================================
-    // END: Centralized Registration System
-    // ================================================================
 
 });

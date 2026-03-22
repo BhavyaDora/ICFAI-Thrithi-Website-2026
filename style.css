@@ -1,3 +1,32 @@
+/*
+ * ============================================================
+ * Thrithi 2026 — Main Stylesheet
+ * ============================================================
+ *
+ * TABLE OF CONTENTS
+ *
+ *  1. RESET & BASE          — box-sizing, body defaults, smooth scroll
+ *  2. HOME / HERO SECTION   — .coming-soon-wrapper, logo intro, typewriter
+ *  3. SIDE NAVIGATION       — dot-style fixed nav
+ *  4. REGISTER BUTTON       — CTA styling
+ *  5. FOOTER INFO           — social icons in hero
+ *  6. MODAL STYLES          — event poster modal, dark blur overlay
+ *  7. REGISTRATION FORM     — inputs, checkboxes, alerts, success popup
+ *  8. SCHOOL FILTER SELECT  — dropdown in registration
+ *  9. SCHOOL SECTIONS       — shared + per-school (Law, FST, IBS, SoS, Arch)
+ * 10. CONTACTS SECTION      — team cards
+ * 11. FOOTER                — get-in-touch footer
+ * 12. SMOOTH EXPERIENCE     — mobile fallbacks, tablet tweaks
+ * 13. INSTAGRAM STORY UI    — carousel progress bars
+ * 14. RESPONSIVE UTILITIES  — poster modal mobile, button collision fix
+ *
+ * ============================================================
+ */
+
+/* =======================================================
+   1. RESET & BASE
+   ======================================================= */
+
 /* Universal box-sizing — ensures padding/border are included in element dimensions */
 *,
 *::before,
@@ -22,6 +51,10 @@ body {
     min-height: 100vh;
 }
 
+/* =======================================================
+   2. HOME / HERO SECTION
+   ======================================================= */
+
 .coming-soon-wrapper {
     position: relative;
     min-height: 100vh;
@@ -31,6 +64,18 @@ body {
     z-index: 1;
     overflow: hidden;
 }
+
+/*
+ * BACKGROUND TRANSITION TECHNIQUE
+ * --------------------------------
+ * Each school section (and the home wrapper) uses a ::before pseudo-element
+ * with `position: fixed` to create a full-viewport background image.
+ * The background starts at `opacity: 0` and transitions to `opacity: 1`
+ * when the JavaScript IntersectionObserver adds the `.active-section`
+ * class. This avoids `background-attachment: fixed` which causes
+ * compositing issues on mobile, and gives a smooth cross-fade effect
+ * between section backgrounds as the user scrolls.
+ */
 
 /* Performant Fixed Background */
 .coming-soon-wrapper::before {
@@ -55,7 +100,6 @@ body {
     opacity: 1;
 }
 
-
 .content-container {
     position: relative;
     z-index: 3;
@@ -79,7 +123,7 @@ body {
     }
 }
 
-/* Brand Section */
+/* Brand Logo — animates from center to top-left on page load */
 .top-left-logo {
     --logo-top: 40px;
     --logo-left: 50px;
@@ -154,7 +198,9 @@ body {
     -webkit-text-fill-color: transparent;
 }
 
-/* Side Navigation — Dot Style */
+/* =======================================================
+   3. SIDE NAVIGATION — Dot Style
+   ======================================================= */
 .side-nav {
     position: fixed;
     right: 24px;
@@ -258,7 +304,9 @@ body {
     box-shadow: 0 0 6px rgba(243, 240, 224, 0.6);
 }
 
-/* Register Button Container */
+/* =======================================================
+   4. REGISTER BUTTON
+   ======================================================= */
 .register-container {
     display: block;
 }
@@ -282,7 +330,9 @@ body {
     color: #641D36;
 }
 
-/* Footer Info */
+/* =======================================================
+   5. FOOTER INFO (Hero section social icons)
+   ======================================================= */
 .footer-info p {
     font-size: 1.2rem;
     color: #EAD7C5;
@@ -686,7 +736,11 @@ body {
     color: #F3F0E0;
 }
 
-/* ===================== SECTION LOGOS ===================== */
+/* =======================================================
+   9. SCHOOL SECTIONS — Shared Styles + Per-School
+   ======================================================= */
+
+/* ---- Section Logos (shared across all school sections) ---- */
 .law-final-section,
 .fst-final-section,
 .ibs-final-section,
@@ -717,7 +771,7 @@ body {
     }
 }
 
-/* ===================== ICFAI LAW SCHOOL SECTION ===================== */
+/* ---- ICFAI LAW SCHOOL ---- */
 .law-final-section {
     min-height: 100vh;
     display: flex;
@@ -725,7 +779,7 @@ body {
     align-items: center;
     background-color: #5baccc;
     padding: 0;
-    position: relative;
+    /* NOTE: position:relative already declared in the shared rule above (line ~695) */
     overflow: hidden;
 }
 
@@ -826,7 +880,7 @@ body {
     }
 }
 
-/* ===================== ICFAI TECH (FACULTY OF SCIENCE) SECTION ===================== */
+/* ---- ICFAI TECH (Faculty of Science & Technology) ---- */
 .fst-final-section {
     min-height: 100vh;
     display: flex;
@@ -936,7 +990,7 @@ body {
     }
 }
 
-/* ===================== ICFAI BUSINESS SCHOOL SECTION ===================== */
+/* ---- ICFAI BUSINESS SCHOOL ---- */
 .ibs-final-section {
     min-height: 100vh;
     display: flex;
@@ -1049,7 +1103,7 @@ body {
 }
 
 
-/* ===================== FACULTY OF SOCIAL SCIENCE SECTION ===================== */
+/* ---- FACULTY OF SOCIAL SCIENCE ---- */
 .soc-final-section {
     min-height: 100vh;
     display: flex;
@@ -1158,7 +1212,7 @@ body {
     }
 }
 
-/* ===================== ICFAI ARCHITECTURE SECTION ===================== */
+/* ---- ICFAI ARCHITECTURE ---- */
 .arch-final-section {
     min-height: 100vh;
     display: flex;
@@ -1267,7 +1321,9 @@ body {
 }
 
 
-/* ===================== CONTACTS SECTION ===================== */
+/* =======================================================
+   10. CONTACTS SECTION
+   ======================================================= */
 .contacts-section {
     background-color: #f3f0e0;
     /* Cream F3F0E0*/
@@ -1349,7 +1405,9 @@ body {
     flex-shrink: 0;
 }
 
-/* ===================== FOOTER GET IN TOUCH ===================== */
+/* =======================================================
+   11. FOOTER — Get In Touch
+   ======================================================= */
 .contacts-footer {
     background-color: #641D36;
     padding: 2.5rem 5rem;
@@ -1460,7 +1518,9 @@ body {
 }
 
 
-/* ===================== SMOOTH EXPERIENCE ENHANCEMENTS ===================== */
+/* =======================================================
+   12. SMOOTH EXPERIENCE ENHANCEMENTS (Mobile / Tablet)
+   ======================================================= */
 
 /* iOS Safari does not support background-attachment:fixed — fall back to scroll on mobile
    to prevent blank/broken backgrounds and compositing jank on Android */
@@ -1507,7 +1567,9 @@ body {
     }
 }
 
-/* ===================== INSTAGRAM STORY UI ===================== */
+/* =======================================================
+   13. INSTAGRAM STORY UI (Carousel progress bars)
+   ======================================================= */
 .story-progress-container {
     pointer-events: none;
     /* Let clicks pass through if empty space */
@@ -1552,6 +1614,10 @@ body {
         width: 100%;
     }
 }
+
+/* =======================================================
+   14. RESPONSIVE UTILITIES
+   ======================================================= */
 
 /* Ensure poster modal fits small screens without overflow */
 @media (max-width: 576px) {
