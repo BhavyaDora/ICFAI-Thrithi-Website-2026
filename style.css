@@ -40,9 +40,10 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('Images/Logos/Thrithi countdown BG.png');
+    background-image: url('Images/BackgroundImages/Thrithi countdown BG.png');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     z-index: -1;
     opacity: 0;
     transition: opacity 0.5s ease-in-out;
@@ -163,6 +164,14 @@ body {
     opacity: 0;
     animation: slideInNav 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
 }
+
+/* Side nav mobile optimization */
+@media (max-width: 576px) {
+    .side-nav {
+        right: 12px;
+    }
+}
+
 
 @keyframes slideInNav {
     0% {
@@ -1456,7 +1465,14 @@ body {
 /* iOS Safari does not support background-attachment:fixed — fall back to scroll on mobile
    to prevent blank/broken backgrounds and compositing jank on Android */
 @media (max-width: 768px) {
-    /* Optimization: On mobile, we keep the background behavior simple but performant */
+
+    /* Use portrait-optimised background on mobile */
+    .coming-soon-wrapper::before {
+        background-image: url('Images/BackgroundImages/Thrithi Home page mobile.png');
+        background-size: cover;
+        background-position: center;
+    }
+
     .law-final-section::before,
     .fst-final-section::before,
     .ibs-final-section::before,
@@ -1536,6 +1552,7 @@ body {
         width: 100%;
     }
 }
+
 /* Ensure poster modal fits small screens without overflow */
 @media (max-width: 576px) {
     #posterModal .modal-dialog {
