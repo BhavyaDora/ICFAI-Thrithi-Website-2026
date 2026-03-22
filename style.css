@@ -28,11 +28,30 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-image: url('Images/Logos/Thrithi countdown BG.png');
-    /* Use uploaded Figma background */
-    background-size: 100% 100%;
-    background-position: center;
     z-index: 1;
+    overflow: hidden;
+}
+
+/* Performant Fixed Background */
+.coming-soon-wrapper::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('Images/Logos/Thrithi countdown BG.png');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity;
+    pointer-events: none;
+}
+
+.coming-soon-wrapper.active-section::before {
+    opacity: 1;
 }
 
 
@@ -695,12 +714,31 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: #5baccc;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.law-final-section::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background-image: url('Images/BackgroundImages/Law\ Building.png');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    background-color: #5baccc;
-    padding: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity;
+    pointer-events: none;
+}
+
+.law-final-section.active-section::before {
+    opacity: 1;
 }
 
 .law-final-overlay {
@@ -785,13 +823,32 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url('Images/BackgroundImages/FST\ Building.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     background-color: #333;
     /* Fallback dark background */
     padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.fst-final-section::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('Images/BackgroundImages/FST\ Building.png');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity;
+    pointer-events: none;
+}
+
+.fst-final-section.active-section::before {
+    opacity: 1;
 }
 
 .fst-final-overlay {
@@ -876,13 +933,32 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url('Images/BackgroundImages/Building.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     /* Adding a fallback light blue background as seen faintly on edges */
     background-color: #87CEEB;
     padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ibs-final-section::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('Images/BackgroundImages/Building.png');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity;
+    pointer-events: none;
+}
+
+.ibs-final-section.active-section::before {
+    opacity: 1;
 }
 
 .ibs-final-overlay {
@@ -970,12 +1046,31 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: #333;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.soc-final-section::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background-image: url('Images/BackgroundImages/Social\ ScienceBuilding.png');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    background-color: #333;
-    padding: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity;
+    pointer-events: none;
+}
+
+.soc-final-section.active-section::before {
+    opacity: 1;
 }
 
 .soc-final-overlay {
@@ -1060,11 +1155,30 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.arch-final-section::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background-image: url('Images/BackgroundImages/Arch\ block.png');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    padding: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity;
+    pointer-events: none;
+}
+
+.arch-final-section.active-section::before {
+    opacity: 1;
 }
 
 .arch-final-overlay {
@@ -1342,12 +1456,13 @@ body {
 /* iOS Safari does not support background-attachment:fixed — fall back to scroll on mobile
    to prevent blank/broken backgrounds and compositing jank on Android */
 @media (max-width: 768px) {
-
-    .law-final-section,
-    .fst-final-section,
-    .ibs-final-section,
-    .soc-final-section,
-    .arch-final-section {
+    /* Optimization: On mobile, we keep the background behavior simple but performant */
+    .law-final-section::before,
+    .fst-final-section::before,
+    .ibs-final-section::before,
+    .soc-final-section::before,
+    .arch-final-section::before {
+        position: absolute;
         background-attachment: scroll;
     }
 }

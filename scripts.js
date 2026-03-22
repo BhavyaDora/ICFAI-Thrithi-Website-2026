@@ -286,6 +286,10 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 const id = entry.target.getAttribute("id");
+                // Toggle active-section class for hardware-accelerated background performance
+                sections.forEach(s => s.classList.remove("active-section"));
+                entry.target.classList.add("active-section");
+
                 navLinks.forEach((link) => {
                     link.classList.toggle("active", link.getAttribute("href") === "#" + id);
                 });
