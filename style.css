@@ -63,42 +63,25 @@ body {
     justify-content: center;
     z-index: 1;
     overflow: hidden;
+    /* Basic background that scrolls naturally */
+    background-image: url('Images/BackgroundImages/Thrithi countdown BG.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 /*
  * BACKGROUND TRANSITION TECHNIQUE
  * --------------------------------
- * Each school section (and the home wrapper) uses a ::before pseudo-element
+ * Each school section uses a ::before pseudo-element
  * with `position: fixed` to create a full-viewport background image.
  * The background starts at `opacity: 0` and transitions to `opacity: 1`
  * when the JavaScript IntersectionObserver adds the `.active-section`
  * class. This avoids `background-attachment: fixed` which causes
  * compositing issues on mobile, and gives a smooth cross-fade effect
  * between section backgrounds as the user scrolls.
+ * Note: The Home page uses a native static background to allow natural scrolling.
  */
-
-/* Performant Fixed Background */
-.coming-soon-wrapper::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('Images/BackgroundImages/Thrithi countdown BG.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
-    will-change: opacity;
-    pointer-events: none;
-}
-
-.coming-soon-wrapper.active-section::before {
-    opacity: 1;
-}
 
 .content-container {
     position: relative;
@@ -1527,7 +1510,7 @@ body {
 @media (max-width: 768px) {
 
     /* Use portrait-optimised background on mobile */
-    .coming-soon-wrapper::before {
+    .coming-soon-wrapper {
         background-image: url('Images/BackgroundImages/Thrithi Home page mobile.png');
         background-size: cover;
         background-position: center;
