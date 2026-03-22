@@ -465,7 +465,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Vox Populi: Mock Parliament", price: 499 },
             { name: "Finnovate", price: 399 },
             { name: "The Profiling Room: Where Behaviour Becomes Evidence", price: 399 },
-            { name: "Canvas Carnival 2.0", price: 399 }
+            { name: "Canvas Carnival 2.0", price: 299 }
         ],
         architecture: [
             { name: "Crystal Canvas Art", price: 99 },
