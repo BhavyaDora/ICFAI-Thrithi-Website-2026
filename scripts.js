@@ -281,10 +281,10 @@ document.addEventListener("DOMContentLoaded", () => {
      *  3. Initialize the Bootstrap carousel with story progress
      */
     $('#posterModal').on('show.bs.modal', function (event) {
-        var button = $(event.relatedTarget);
-        var school = button.data('school');
-        var modal = $(this);
-        var overlay = modal.find('#modalTextOverlay');
+        const button = $(event.relatedTarget);
+        const school = button.data('school');
+        const modal = $(this);
+        const overlay = modal.find('#modalTextOverlay');
 
         // Set the poster background image
         if (posterModalMap[school]) {
@@ -295,7 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (schoolEventDetailsMap[school]) {
             overlay.html(schoolEventDetailsMap[school]);
 
-            var carousel = overlay.find('.carousel');
+            const carousel = overlay.find('.carousel');
             if (carousel.length > 0) {
                 // Initialize the Bootstrap carousel
                 carousel.carousel({
@@ -312,10 +312,10 @@ document.addEventListener("DOMContentLoaded", () => {
                  * active segment triggers its fill animation via CSS.
                  * @param {number} activeIndex - Zero-based index of the active slide
                  */
-                var updateStoryProgress = function (activeIndex) {
-                    var segments = carousel.find('.story-progress-segment');
+                const updateStoryProgress = function (activeIndex) {
+                    const segments = carousel.find('.story-progress-segment');
                     segments.each(function (i) {
-                        var segment = $(this);
+                        const segment = $(this);
                         segment.removeClass('active completed paused');
                         if (i < activeIndex) {
                             segment.addClass('completed');
@@ -357,7 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /** After modal is fully visible, enable pause-on-hover and start cycling */
     $('#posterModal').on('shown.bs.modal', function () {
-        var carousel = $(this).find('.carousel');
+        const carousel = $(this).find('.carousel');
         if (carousel.length > 0) {
             carousel.attr('data-can-pause', 'true');
             carousel.carousel('cycle');
@@ -374,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /** Pause the carousel and reset pause flag when modal is fully hidden */
     $('#posterModal').on('hidden.bs.modal', function () {
-        var carousel = $(this).find('.carousel');
+        const carousel = $(this).find('.carousel');
         if (carousel.length > 0) {
             carousel.carousel('pause');
             carousel.attr('data-can-pause', 'false');

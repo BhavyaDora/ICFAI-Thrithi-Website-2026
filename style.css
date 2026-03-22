@@ -1636,7 +1636,7 @@ body {
    14. RESPONSIVE UTILITIES
    ======================================================= */
 
-/* Ensure poster modal fits small screens without overflow */
+/* Ensure poster modal fits small screens without overflow & Fix mobile button collision */
 @media (max-width: 576px) {
     #posterModal .modal-dialog {
         max-width: 95vw !important;
@@ -1648,10 +1648,7 @@ body {
         right: -5px !important;
         font-size: 2rem !important;
     }
-}
 
-/* Fix mobile button collision (Register Now & Brochure) */
-@media (max-width: 576px) {
     .register-container {
         display: flex;
         flex-direction: column;
