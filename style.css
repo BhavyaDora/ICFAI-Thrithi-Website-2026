@@ -314,7 +314,7 @@ body {
 }
 
 /* =======================================================
-   5. FOOTER INFO (Hero section social icons)
+   REMAINDER OF STYLES (School sections, registration, etc.)
    ======================================================= */
 .footer-info p {
     font-size: 1.2rem;
@@ -333,6 +333,15 @@ body {
 .social-icon:hover {
     color: #EAD7C5;
     transform: scale(1.2) translateY(-3px);
+}
+
+/* Instagram follow CTA text below the social icon in the hero section */
+.instagram-follow-text {
+    font-size: 0.95rem;
+    color: #F3F0E0;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    opacity: 0.85;
 }
 
 /* Responsive adjustments */
@@ -1707,26 +1716,7 @@ body {
     margin-bottom: 0.5rem;
 }
 
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    color: #F3F0E0;
-    text-decoration: none;
-    font-size: 0.9rem;
-    opacity: 0.7;
-    transition: opacity 0.2s;
-    margin-bottom: 1rem;
-}
-
-.back-link:hover {
-    opacity: 1;
-    color: #EAD7C5;
-    text-decoration: none;
-}
-
-.back-link i {
-    margin-right: 8px;
-}
+/* NOTE: .back-link styles removed — "Back to Home" now uses .register-btn */
 
 .registration-card-body {
     padding: 2rem;

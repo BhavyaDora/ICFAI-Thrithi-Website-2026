@@ -589,7 +589,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /**
-     * Returns an array of selected event objects formatted for submission.
+     * Returns an array of selected event objects formatted for final submission.
+     * Each object contains the event name, school label, and numeric amount.
+     * 
      * @returns {Array<{eventName: string, school: string, amount: number}>}
      */
     function getCentralSelectedEvents() {
@@ -601,30 +603,32 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /**
-     * Initializes the centralized registration form.
-     * Reads the `?school=` URL parameter for deep linking and
-     * pre-selects the corresponding school filter.
+     * Initializes the registration workflow on page load.
+     * Handles deep-linking via URL parameters (e.g., ?school=law) to auto-select
+     * the correct school filter and render relevant events.
      */
     function initCentralRegistration() {
         if (!centralStep1Events) return;
 
+        // Reset visibility to Step 1
         centralStep1Events.style.display = "block";
-        centralStep2Registration.style.display = "none";
+        if (centralStep2Registration) centralStep2Registration.style.display = "none";
 
-        // Deep-link support: ?school=law, ?school=tech, etc.
+        // Handle deep-link support: ?school=law, ?school=tech, etc.
         const urlParams = new URLSearchParams(window.location.search);
         let schoolParam = urlParams.get("school");
 
-        // Normalize common aliases to canonical keys
+        // Map short/aliased names to canonical school keys
         const schoolMap = {
             science: "tech", fst: "tech",
             business: "ibs", management: "ibs",
             social: "socialScience", ss: "socialScience",
             arch: "architecture"
         };
+        
         if (schoolMap[schoolParam]) schoolParam = schoolMap[schoolParam];
 
-        // Apply the filter
+        // Apply school filter and render events
         if (schoolParam && schoolLabels[schoolParam]) {
             if (centralSchoolFilter) centralSchoolFilter.value = schoolParam;
             renderCentralEvents(schoolParam);
@@ -803,47 +807,59 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Form submission handler
+    // Main Form Submission Handler
     if (centralForm) {
         centralForm.addEventListener("submit", async function (e) {
             e.preventDefault();
 
+            // 1. Gather and validate selected events
             const selectedEvents = getCentralSelectedEvents();
             if (selectedEvents.length === 0) {
                 showAlert("Please select at least one event.", "danger");
                 return;
             }
 
-            // Validate Indian mobile number (10 digits starting with 6-9)
-            const mobileNumber = document.getElementById("centralPhone").value.trim();
+            // 2. Validate user contact details (Indian mobile number pattern)
+            const mobileInput = document.getElementById("centralPhone");
+            const mobileNumber = mobileInput ? mobileInput.value.trim() : "";
             if (!/^[6-9]\d{9}$/.test(mobileNumber)) {
                 showAlert("Please enter a valid 10-digit Indian mobile number.", "danger");
                 return;
             }
 
-            // Validate mandatory document uploads
-            const aadhaarFile = validateFile(document.getElementById("centralAadhaarCard"), null);
-            const collegeIdFile = validateFile(document.getElementById("centralCollegeIdCard"), null);
+            // 3. Validate mandatory file uploads (Aadhaar & College ID)
+            const aadhaarInput = document.getElementById("centralAadhaarCard");
+            const collegeIdInput = document.getElementById("centralCollegeIdCard");
+            const aadhaarFile = validateFile(aadhaarInput, null);
+            const collegeIdFile = validateFile(collegeIdInput, null);
+            
             if (!aadhaarFile || !collegeIdFile) {
                 showAlert("Document uploads are mandatory.", "danger");
                 return;
             }
 
+            // 4. Handle submission / simulated payment
             const btn = centralForm.querySelector("button[type='submit']");
-            btn.disabled = true;
-            btn.innerHTML = "Submitting...";
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = "<span class='spinner-border spinner-border-sm me-2'></span> Submitting...";
+            }
 
             try {
                 const totalAmt = selectedEvents.reduce((s, ev) => s + ev.amount, 0);
+                
+                // Simulate success — show the premium results popup
                 showSuccessPopup(totalAmt, "index.html");
+                
             } catch (err) {
                 console.error("Registration flow failed:", err);
                 showAlert("Submission failed. Please try again.", "danger");
             } finally {
-                // BUG FIX: Always re-enable the submit button so the user
-                // is not stuck if they close the success popup without navigating.
-                btn.disabled = false;
-                btn.innerHTML = "Submit &amp; Pay";
+                // Re-enable button for subsequent attempts if needed
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = "Submit \u0026 Pay";
+                }
             }
         });
     }
