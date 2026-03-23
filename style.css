@@ -241,7 +241,7 @@ body {
 /* Label — hidden by default, slides in on hover */
 .side-nav a::before {
     content: attr(data-label);
-    color: #EAD7C5;
+    color: #000;
     /* EAD7C5 */
     font-size: 0.78rem;
     font-weight: 500;
@@ -261,8 +261,8 @@ body {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: rgba(243, 240, 224, 0.35);
-    border: 1.5px solid rgba(243, 240, 224, 0.5);
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1.5px solid rgba(0, 0, 0, 0.5);
     flex-shrink: 0;
     transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
@@ -275,16 +275,16 @@ body {
 
 .side-nav a:hover::after,
 .side-nav a.active::after {
-    background-color: #EAD7C5;
-    border-color: #EAD7C5;
+    background-color: #000;
+    border-color: #000;
     transform: scale(1.4);
 }
 
 .side-nav a.active::after {
-    background-color: #F3F0E0;
-    border-color: #F3F0E0;
+    background-color: #000;
+    border-color: #000;
     transform: scale(1.6);
-    box-shadow: 0 0 6px rgba(243, 240, 224, 0.6);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
 }
 
 /* =======================================================
