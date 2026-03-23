@@ -769,7 +769,7 @@ body {
     width: 100%;
     height: 100%;
     background-color: #5baccc;
-    background-image: url('Images/BackgroundImages/Law\ Building.png');
+    background-image: url('Images/BackgroundImages/Law\ Building.webp');
     background-size: cover;
     background-position: center;
     z-index: -1;
@@ -879,7 +879,7 @@ body {
     width: 100%;
     height: 100%;
     background-color: #333;
-    background-image: url('Images/BackgroundImages/FST\ Building.png');
+    background-image: url('Images/BackgroundImages/FST\ Building.webp');
     background-size: cover;
     background-position: center;
     z-index: -1;
@@ -989,7 +989,7 @@ body {
     width: 100%;
     height: 100%;
     background-color: #87CEEB;
-    background-image: url('Images/BackgroundImages/Building.png');
+    background-image: url('Images/BackgroundImages/Building.webp');
     background-size: cover;
     background-position: center;
     z-index: -1;
@@ -1101,7 +1101,7 @@ body {
     width: 100%;
     height: 100%;
     background-color: #333;
-    background-image: url('Images/BackgroundImages/Social\ ScienceBuilding.png');
+    background-image: url('Images/BackgroundImages/Social\ ScienceBuilding.webp');
     background-size: cover;
     background-position: center;
     z-index: -1;
@@ -1209,7 +1209,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url('Images/BackgroundImages/Arch\ block.png');
+    background-image: url('Images/BackgroundImages/Arch\ block.webp');
     background-size: cover;
     background-position: center;
     z-index: -1;
