@@ -36,15 +36,15 @@
 
 html {
     scroll-behavior: smooth;
+    background-color: #641D36;
 }
 
-html,
 body {
     margin: 0;
     padding: 0;
     font-family: 'Space Grotesk', sans-serif;
-    background-color: #641D36;
-    /* Fallback to wine red */
+    background-color: transparent;
+    /* Fallback to wine red applied to html */
     color: #F3F0E0;
     /* Cream */
     overflow-x: hidden;
@@ -730,10 +730,6 @@ body {
 .soc-final-section,
 .arch-final-section {
     position: relative;
-    /* Skip rendering of offscreen sections — eliminates background-attachment:fixed
-       repaint cost for sections not currently in the viewport */
-    content-visibility: auto;
-    contain-intrinsic-size: auto 100vh;
 }
 
 .section-logo {
@@ -760,7 +756,6 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #5baccc;
     padding: 0;
     /* NOTE: position:relative already declared in the shared rule above (line ~695) */
     overflow: hidden;
@@ -773,6 +768,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
+    background-color: #5baccc;
     background-image: url('Images/BackgroundImages/Law\ Building.png');
     background-size: cover;
     background-position: center;
@@ -869,8 +865,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #333;
-    /* Fallback dark background */
+    /* Fallback dark background moved to before */
     padding: 0;
     position: relative;
     overflow: hidden;
@@ -883,6 +878,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
+    background-color: #333;
     background-image: url('Images/BackgroundImages/FST\ Building.png');
     background-size: cover;
     background-position: center;
@@ -980,7 +976,6 @@ body {
     justify-content: center;
     align-items: center;
     /* Adding a fallback light blue background as seen faintly on edges */
-    background-color: #87CEEB;
     padding: 0;
     position: relative;
     overflow: hidden;
@@ -993,6 +988,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
+    background-color: #87CEEB;
     background-image: url('Images/BackgroundImages/Building.png');
     background-size: cover;
     background-position: center;
@@ -1092,7 +1088,6 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #333;
     padding: 0;
     position: relative;
     overflow: hidden;
@@ -1105,6 +1100,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
+    background-color: #333;
     background-image: url('Images/BackgroundImages/Social\ ScienceBuilding.png');
     background-size: cover;
     background-position: center;
