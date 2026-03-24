@@ -479,7 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tech: "IcfaiTech (FST)",
         ibs: "IBS",
         law: "ICFAI Law School",
-        socialScience: "Faculty of Social Science",
+        socialScience: "ICFAI School of Social Science",
         architecture: "ICFAI Architecture"
     };
 
@@ -566,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         value="${event.price}" data-name="${event.name}" data-school="${event.schoolLabel}" 
                         data-school-key="${schoolKey}" id="${inputId}" ${isChecked ? 'checked' : ''}>
                     <label class="form-check-label d-flex justify-content-between w-100" for="${inputId}">
-                        <span>${event.name}<small style="display:block;color:rgba(243,240,224,0.5);font-size:0.78rem;">${event.schoolLabel}</small></span>
+                        <span>${event.name}<small style="display:block;color:rgba(243,240,224,0.5);font-size:0.75rem;font-family:'Space Grotesk', sans-serif;font-weight:400;letter-spacing:0.5px;margin-top:2px;">${event.schoolLabel}</small></span>
                         <span class="font-weight-bold">₹${event.price}</span>
                     </label>`;
                 centralDynamicCheckboxes.appendChild(div);
