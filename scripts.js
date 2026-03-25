@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const typewriterElement = document.getElementById("typewriter");
 
     if (typewriterElement) {
-        const phrases = ["Registrations Open Now!"];
+        const phrases = ["Registrations Open Now! 2,3,4"];
         let phraseIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
@@ -109,8 +109,8 @@ document.addEventListener("DOMContentLoaded", () => {
         { title: "Treble Quest", fee: "₹399", prize: "₹12,000", type: "Music / Quiz", desc: "Participate in music-based challenges and quizzes." },
         { title: "The Web of Lies", fee: "₹399", prize: "₹15,000", type: "Strategy Game", desc: "Identify lies and deception among players." },
         { title: "Monopoly – The Bargain Battle", fee: "₹399", prize: "₹15,000", type: "Strategy", desc: "Play a business game focused on negotiation and deals." },
-        { title: "Journal / Vision Board", fee: "₹399", prize: "₹12,000", type: "Creative", desc: "Create vision boards or personal journals." },
-        { title: "Tote Bag Painting", fee: "₹399", prize: "₹12,000", type: "Art & Craft", desc: "Design and paint creative tote bags." },
+        { title: "Journal / Vision Board", fee: "₹299", prize: "₹12,000", type: "Creative", desc: "Create vision boards or personal journals." },
+        { title: "Tote Bag Painting", fee: "₹299", prize: "₹12,000", type: "Art & Craft", desc: "Design and paint creative tote bags." },
         { title: "Chamber of Seven Sins", fee: "₹299", prize: "₹12,000", type: "Themed Event", desc: "Experience a game based on the seven deadly sins theme." }
     ];
 
@@ -458,8 +458,8 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Blind-Folded Treasure Hunt", price: 499 }, { name: "Legal Meme Competition", price: 299 },
             { name: "Extempore Moot Court", price: 499 }, { name: "Shabd Sangram (Debate)", price: 499 },
             { name: "Treble Quest", price: 399 }, { name: "The Web of Lies", price: 399 },
-            { name: "Monopoly - The Bargain Battle", price: 399 }, { name: "Journal/Vision Board", price: 399 },
-            { name: "Tote Bag Painting", price: 399 }, { name: "Chamber of Seven Sins", price: 299 }
+            { name: "Monopoly - The Bargain Battle", price: 399 }, { name: "Journal/Vision Board", price: 299 },
+            { name: "Tote Bag Painting", price: 299 }, { name: "Chamber of Seven Sins", price: 299 }
         ],
         socialScience: [
             { name: "Vox Populi: Mock Parliament", price: 499 },
