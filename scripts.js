@@ -440,7 +440,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Short Film Competition", price: 499 }, { name: "Reels Making Competition", price: 399 },
             { name: "Script Writing Competition", price: 299 }, { name: "Escape the Bug-Tech Maze", price: 399 },
             { name: "Valorant Tournament", price: 499 }, { name: "Call of Duty Mobile", price: 299 },
-            { name: "BGMI", price: 299 }, { name: "Marketing Live", price: 299 },
+            { name: "Marketing Live", price: 299 },
             { name: "Photo Contest", price: 499 }, { name: "Photo Scavenger Hunt", price: 399 },
             { name: "RC Car Racing", price: 299 }, { name: "Acting Competition", price: 299 },
             { name: "Escape Room", price: 299 }
