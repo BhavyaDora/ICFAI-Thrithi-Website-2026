@@ -527,7 +527,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /**
      * Renders event checkboxes in the Step 1 panel.
-     * Groups events by school when showing "All Schools".
      * Preserves previously checked selections via `selectedEventsMap`.
      *
      * @param {string} filterSchool - School key to filter by, or "all"
@@ -537,9 +536,7 @@ document.addEventListener("DOMContentLoaded", () => {
         centralDynamicCheckboxes.innerHTML = "";
 
         // Filter based on the selected school
-        const filtered = (filterSchool === "all" || !filterSchool)
-            ? ALL_EVENTS
-            : ALL_EVENTS.filter((e) => e.school === filterSchool);
+        const filtered = ALL_EVENTS.filter((e) => e.school === filterSchool);
 
         // Group filtered events by school for display
         const grouped = {};
@@ -550,14 +547,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Build checkbox UI for each group
         Object.keys(grouped).forEach((schoolKey) => {
-            // Show school header only when viewing "All Schools"
-            if (filterSchool === "all" || !filterSchool) {
-                const header = document.createElement("div");
-                header.className = "central-school-group-header";
-                header.style.cssText = "font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#EAD7C5;padding:8px 12px 4px;border-top:1px solid rgba(255,255,255,0.1);margin-top:6px;";
-                header.textContent = schoolLabels[schoolKey] || schoolKey;
-                centralDynamicCheckboxes.appendChild(header);
-            }
 
             grouped[schoolKey].forEach((event, idx) => {
                 const div = document.createElement("div");
@@ -638,8 +627,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (centralSchoolFilter) centralSchoolFilter.value = schoolParam;
             renderCentralEvents(schoolParam);
         } else {
-            if (centralSchoolFilter) centralSchoolFilter.value = "all";
-            renderCentralEvents("all");
+            if (centralSchoolFilter) centralSchoolFilter.value = "law";
+            renderCentralEvents("law");
         }
     }
 
