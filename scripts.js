@@ -19,25 +19,26 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-
     // ================================================================
     // 1. TYPEWRITER EFFECT
     //    Cycles through phrases with a typing / deleting animation
     //    on the home page hero section.
     // ================================================================
 
-    const typewriterElement = document.getElementById("typewriter");
+    /**
+     * Standard typewriter animation logic used on the hero section.
+     * @param {string} elementId - ID of the element to type into
+     * @param {Array}  phrases   - Array of phrases to cycle through
+     * @param {number} startDelay - Initial delay before typing starts
+     */
+    function setupTypewriter(elementId, phrases, startDelay) {
+        const element = document.getElementById(elementId);
+        if (!element) return;
 
-    if (typewriterElement) {
-        const phrases = ["Registrations Open Now! 2,3,4"];
         let phraseIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
 
-        /**
-         * Recursively types and deletes characters to create
-         * a looping typewriter animation.
-         */
         function typeEffect() {
             const currentPhrase = phrases[phraseIndex];
 
@@ -49,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             // Display the visible portion plus a blinking cursor
-            typewriterElement.textContent = currentPhrase.substring(0, charIndex) + "_";
+            element.textContent = currentPhrase.substring(0, charIndex) + "_";
 
             // Determine the delay before the next frame
             let typeSpeed = isDeleting ? 50 : 100;
@@ -68,9 +69,13 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(typeEffect, typeSpeed);
         }
 
-        // Begin the typewriter after a 1-second intro delay
-        setTimeout(typeEffect, 1000);
+        // Begin the typewriter after the specified delay
+        setTimeout(typeEffect, startDelay);
     }
+
+    // Initialize typewriters for date and registration status
+    setupTypewriter("eventDate", ["April 2,3,4"], 1000);
+    setupTypewriter("typewriter", ["Registrations Open Now!"], 1500);
 
     // ================================================================
     // 2. EVENT DATA DEFINITIONS

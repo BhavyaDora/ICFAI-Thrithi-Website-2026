@@ -162,6 +162,12 @@ body {
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
 }
 
+.event-date {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
 .typing-container {
     margin-top: 10px;
 }
