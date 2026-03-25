@@ -133,7 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
         { title: "Escape the Bug-Tech Maze", fee: "₹399", prize: "₹12000", type: "Tech / Puzzle", desc: "Solve coding and tech-based challenges to progress through levels." },
         { title: "Valorant Tournament", fee: "₹499", prize: "₹15000", type: "Gaming", desc: "Compete in a 5v5 tactical shooter to outplay and defeat opponents." },
         { title: "Call of Duty Mobile", fee: "₹299", prize: "₹9000", type: "Gaming", desc: "Engage in fast-paced combat matches to become the top team." },
-        { title: "BGMI", fee: "₹299", prize: "₹9000", type: "Gaming", desc: "Survive and compete in a battle royale to be the last team standing." },
         { title: "Marketing Live", fee: "₹299", prize: "₹9000", type: "Marketing", desc: "Sell a product creatively within a limited time to impress judges." },
         { title: "Photo Contest", fee: "₹499", prize: "₹15000", type: "Photography", desc: "Submit creative photos based on themes and compete for top prizes." },
         { title: "Photo Scavenger Hunt", fee: "₹399", prize: "₹12000", type: "Puzzle / Team", desc: "Solve clues and capture photos to complete challenges and win." },
