@@ -618,7 +618,7 @@ document.addEventListener("DOMContentLoaded", () => {
             social: "socialScience", ss: "socialScience",
             arch: "architecture"
         };
-        
+
         if (schoolMap[schoolParam]) schoolParam = schoolMap[schoolParam];
 
         // Apply school filter and render events
@@ -825,7 +825,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const collegeIdInput = document.getElementById("centralCollegeIdCard");
             const aadhaarFile = validateFile(aadhaarInput, null);
             const collegeIdFile = validateFile(collegeIdInput, null);
-            
+
             if (!aadhaarFile || !collegeIdFile) {
                 showAlert("Document uploads are mandatory.", "danger");
                 return;
@@ -840,10 +840,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
                 const totalAmt = selectedEvents.reduce((s, ev) => s + ev.amount, 0);
-                
+
                 // Simulate success — show the premium results popup
                 showSuccessPopup(totalAmt, "index.html");
-                
+
             } catch (err) {
                 console.error("Registration flow failed:", err);
                 showAlert("Submission failed. Please try again.", "danger");
