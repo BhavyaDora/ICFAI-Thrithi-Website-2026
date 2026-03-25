@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thrithi 2026 - Centralized Registration</title>
-    <meta name="description" content="Register for Thrithi 2026 events — select your school, pick events, upload documents, and complete your registration.">
+    <meta name="description"
+        content="Register for Thrithi 2026 events — select your school, pick events, upload documents, and complete your registration.">
     <link rel="icon" href="Images/Logos/favicon_black_32x32.png" type="image/png">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
@@ -28,11 +29,12 @@
 <!-- ========================================== -->
 <!-- REGISTRATION PAGE STRUCTURE                -->
 <!-- ========================================== -->
+
 <body class="registration-page-body">
 
     <div class="registration-card">
         <div class="registration-card-header">
-            <a href="index.html" class="btn register-btn" style="font-size: 0.95rem; padding: 8px 28px;">
+            <a href="index.html" class="btn register-btn mb-4" style="font-size: 0.95rem; padding: 8px 28px;">
                 <i class="fa-solid fa-arrow-left"></i> Back to Home
             </a>
             <h1 class="registration-card-title" id="registrationPageTitle">Event Registration</h1>
@@ -51,7 +53,6 @@
 
                     <!-- School Filter Dropdown -->
                     <select id="centralSchoolFilter" class="form-control reg-select school-filter-select mb-3">
-                        <option value="all">🏫 All Schools</option>
                         <option value="law">⚖️ ICFAI Law School</option>
                         <option value="tech">💻 IcfaiTech (Faculty of Science &amp; Technology)</option>
                         <option value="ibs">📈 ICFAI Business School (IBS)</option>
@@ -74,8 +75,7 @@
                         Total Amount: <span id="centralStep1TotalAmount" class="font-weight-bold">₹0</span>
                     </div>
 
-                    <button type="button" class="btn submit-proceed-btn w-100"
-                        id="centralBtnProceedToRegistration">
+                    <button type="button" class="btn submit-proceed-btn w-100" id="centralBtnProceedToRegistration">
                         Proceed to Registration
                     </button>
                 </div>
@@ -109,13 +109,15 @@
                         <!-- PDF Uploads -->
                         <div class="row mt-3">
                             <div class="col-md-6 mb-3">
-                                <label class="text-white-50 small mb-1">Upload Aadhaar Card (JPG, PNG, PDF - Max 2MB)*</label>
+                                <label class="text-white-50 small mb-1">Upload Aadhaar Card (JPG, PNG, PDF - Max
+                                    2MB)*</label>
                                 <input type="file" class="form-control reg-input pt-1" id="centralAadhaarCard"
                                     accept="image/*,application/pdf" required>
                                 <div id="centralAadhaarCardStatus" class="small mt-1 file-status-text"></div>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="text-white-50 small mb-1">Upload College ID Card (JPG, PNG, PDF - Max 2MB)*</label>
+                                <label class="text-white-50 small mb-1">Upload College ID Card (JPG, PNG, PDF - Max
+                                    2MB)*</label>
                                 <input type="file" class="form-control reg-input pt-1" id="centralCollegeIdCard"
                                     accept="image/*,application/pdf" required>
                                 <div id="centralCollegeIdCardStatus" class="small mt-1 file-status-text"></div>
@@ -125,8 +127,7 @@
                         <hr class="my-3 border-light">
 
                         <!-- Summary of selection -->
-                        <div class="selection-summary mb-3 p-2 rounded"
-                            style="background: rgba(255,255,255,0.1);">
+                        <div class="selection-summary mb-3 p-2 rounded" style="background: rgba(255,255,255,0.1);">
                             <small class="d-block text-muted">Selected Events: <span
                                     id="centralSummaryEventCount">0</span></small>
                             <div class="total-amount h6 mb-0 mt-1">
@@ -144,7 +145,8 @@
                 </form>
             </div>
 
-            <div id="alertContainer" class="alert-container mt-3" style="position: static; width: 100%; transform: none; visibility: visible;"></div>
+            <div id="alertContainer" class="alert-container mt-3"
+                style="position: static; width: 100%; transform: none; visibility: visible;"></div>
 
         </div>
     </div>
